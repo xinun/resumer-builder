@@ -7,15 +7,28 @@ const initialResumeData = {
     email: 'dev@example.com',
     phone: '010-1234-5678',
     title: '프론트엔드 개발자',
+    profileImage: '', // base64 형태의 사진 정보가 들어갑니다.
+    summaryHtml: '<p>웹 표준을 준수하며 사용자 경험 향상에 집착하는 개발자입니다. 복잡한 문제를 직관적으로 풀어내는 과정에서 즐거움을 느낍니다.</p>',
+    summaryBlocks: undefined,
+    skills: 'React, Next.js, TypeScript, Zustand, CSS Modules',
   },
+  theme: {
+    layout: 'classic',
+    primaryColor: '#3b82f6',
+  },
+  links: [
+    { id: '1', label: 'GitHub', url: 'https://github.com/' },
+    { id: '2', label: 'Blog', url: 'https://velog.io/' },
+  ],
   experiences: [
     {
       id: '1',
       company: '테크 컴퍼니',
-      position: '주니어 개발자',
+      position: '주니어 프론트엔드 개발자',
       startDate: '2023-01',
       endDate: '현재',
-      description: '사내 백오피스 프론트엔드 개발 및 유지보수',
+      descriptionHtml: '<p>사내 백오피스 프론트엔드 개발 및 유지보수, 기존 레거시 코드 리팩토링 참여</p>',
+      descriptionBlocks: undefined,
     }
   ],
   education: [
@@ -32,7 +45,16 @@ const initialResumeData = {
 export const useResumeStore = create((set) => ({
   resumeData: initialResumeData,
   
-  // 1. 개인정보 업데이트 액션
+  // 1. 테마 업데이트 액션
+  updateTheme: (field, value) =>
+    set((state) => ({
+      resumeData: {
+        ...state.resumeData,
+        theme: { ...state.resumeData.theme, [field]: value }
+      }
+    })),
+
+  // 2. 개인정보 업데이트 액션 (사진, 설명, 스킬 포함)
   updatePersonalInfo: (field, value) => 
     set((state) => ({
       resumeData: {
@@ -40,15 +62,43 @@ export const useResumeStore = create((set) => ({
         personalInfo: { ...state.resumeData.personalInfo, [field]: value }
       }
     })),
-    
-  // 2. 경력 (Experience) 액션
+
+  // 2. 외부 링크 (Links) 액션
+  addLink: () =>
+    set((state) => ({
+      resumeData: {
+        ...state.resumeData,
+        links: [
+          ...state.resumeData.links,
+          { id: Date.now().toString(), label: '', url: '' }
+        ]
+      }
+    })),
+  updateLink: (id, field, value) =>
+    set((state) => ({
+      resumeData: {
+        ...state.resumeData,
+        links: state.resumeData.links.map((link) =>
+          link.id === id ? { ...link, [field]: value } : link
+        )
+      }
+    })),
+  removeLink: (id) =>
+    set((state) => ({
+      resumeData: {
+        ...state.resumeData,
+        links: state.resumeData.links.filter((link) => link.id !== id)
+      }
+    })),
+
+  // 3. 경력 (Experience) 액션
   addExperience: () =>
     set((state) => ({
       resumeData: {
         ...state.resumeData,
         experiences: [
           ...state.resumeData.experiences,
-          { id: Date.now().toString(), company: '', position: '', startDate: '', endDate: '', description: '' }
+          { id: Date.now().toString(), company: '', position: '', startDate: '', endDate: '', descriptionHtml: '', descriptionBlocks: undefined }
         ]
       }
     })),
@@ -69,7 +119,7 @@ export const useResumeStore = create((set) => ({
       }
     })),
 
-  // 3. 학력 (Education) 액션
+  // 4. 학력 (Education) 액션
   addEducation: () =>
     set((state) => ({
       resumeData: {
