@@ -1,0 +1,109 @@
+.previewContainer {
+  flex: 1;
+  background-color: #cbd5e1;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.a4Paper {
+  /* A4 비율 유지 (210mm x 297mm) */
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  padding: 40px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.header {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.title {
+  font-size: 18px;
+  color: #3b82f6;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.contactInfo {
+  font-size: 14px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divider {
+  color: #cbd5e1;
+}
+
+.line {
+  border: 0;
+  height: 2px;
+  background-color: #e2e8f0;
+  margin: 24px 0;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.item {
+  margin-bottom: 20px;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.company {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.date {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.position {
+  font-size: 15px;
+  color: #475569;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+}
+
+.description {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
