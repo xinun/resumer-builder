@@ -7,6 +7,8 @@ export default function ResumeEditor() {
   const store = useResumeStore();
   const { resumeData } = store;
   const [isExporting, setIsExporting] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishedUrl, setPublishedUrl] = useState('');
 
   // 사진 업로드 핸들러 (Base64 변환)
   const handleImageUpload = (e) => {
@@ -106,18 +108,52 @@ export default function ResumeEditor() {
     }
   };
 
+  // 웹 퍼블리싱 로직 (DB 저장)
+  const handlePublish = async () => {
+    setIsPublishing(true);
+    try {
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resumeData })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPublishedUrl(`${window.location.origin}/p/${data.id}`);
+      } else {
+        alert('퍼블리싱 중 오류가 발생했습니다: ' + data.error);
+      }
+    } catch (e) {
+      console.error(e);
+      alert('오류가 발생했습니다: ' + e.message);
+    } finally {
+      setIsPublishing(false);
+    }
+  };
+
   return (
     <aside className={styles.editorContainer}>
       <div className={styles.headerBlock}>
         <h2 className={styles.title}>관리 패널</h2>
-        <button 
-          onClick={handleExportPDF} 
-          disabled={isExporting}
-          className={styles.exportBtn}
-        >
-          {isExporting ? 'PDF 변환 중... ⏳' : 'PDF 다운로드 📄'}
-        </button>
+        <div style={{ display: 'flex', gap: '8px', width: '100%' }}>
+          <button onClick={handleExportPDF} disabled={isExporting} className={styles.exportBtn} style={{ flex: 1, backgroundColor: '#3b82f6', color: 'white', padding: '10px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
+            {isExporting ? '변환중..⏳' : 'PDF 📄'}
+          </button>
+          <button onClick={handlePublish} disabled={isPublishing} className={styles.exportBtn} style={{ flex: 1, backgroundColor: '#10b981', color: 'white', padding: '10px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
+            {isPublishing ? '생성중..⏳' : '웹 URL 🚀'}
+          </button>
+        </div>
       </div>
+
+      {publishedUrl && (
+        <div style={{ backgroundColor: '#ecfdf5', color: '#065f46', padding: '12px', borderRadius: '6px', marginBottom: '24px', fontSize: '13.5px', wordBreak: 'break-all' }}>
+          <strong>🎉 퍼블리싱 성공!</strong><br/>
+          아래 링크를 복사하여 회사에 제출하세요:<br/>
+          <a href={publishedUrl} target="_blank" rel="noreferrer" style={{ color: '#059669', fontWeight: 'bold', textDecoration: 'underline', marginTop: '4px', display: 'inline-block' }}>
+            {publishedUrl}
+          </a>
+        </div>
+      )}
 
       <div style={{ backgroundColor: '#e0e7ff', color: '#3730a3', padding: '12px', borderRadius: '6px', marginBottom: '24px', fontSize: '13.5px', fontWeight: '500' }}>
         <strong>✨ 알림:</strong> 일반적인 텍스트 수정과 표 그리기는 <b>우측 A4 용지 화면의 글자를 직접 클릭하여</b> 노션처럼 직관적으로 에디팅하세요!
